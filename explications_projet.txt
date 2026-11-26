@@ -1,0 +1,58 @@
+DOCUMENTATION ET EXPLICATIONS COMPLETES DU PROJET
+=====================================================
+
+1. PRESENTATION DU PROJET
+-------------------------
+Ce projet est une solution complète automatisée en Python 3 pour télécharger les pièces jointes d'e-mails à partir d'une liste de comptes de messagerie.
+
+Caractéristiques principales :
+- Prise en charge des deux protocoles standards : IMAP et POP3 (en SSL sécurisé).
+- Détection automatique du serveur hôte selon l'extension du domaine de messagerie (ex: @gmail.com -> imap.gmail.com).
+- Support du multi-threading pour traiter plusieurs comptes simultanément et réduire le temps d'exécution.
+- Intégration optionnelle du réseau Tor (via proxy SOCKS5 127.0.0.1:9050) à l'aide du package `PySocks`.
+- Gestion souple des formats d'entrée (.txt) avec n'importe quel séparateur : `:` `,` `;` `|` ou `tab`.
+- Filtrage intelligent des pièces jointes par extension (.pdf, .zip, .docx, etc.).
+- Mode simulation (Dry-Run) permettant de tester et compter sans sauvegarder sur le disque.
+- Prévention de l'écrasement de fichiers en cas de doublons.
+- Génération d'un rapport de logs à la fin du traitement.
+
+2. CONTENU DU DOSSIER ZIP
+-------------------------
+- `script_gui.py` : Application avec interface graphique complète réalisée sous Tkinter (Windows/Mac/Linux).
+- `script_console.py` : Version script exécutable en ligne de commande (CLI).
+- `explications_projet.txt` : Le présent fichier explicatif.
+- `python_to_exe_guide.pdf` : Guide PDF complet pour compiler le script en fichier .exe Windows via PyInstaller.
+
+3. PRE-REQUIS ET INSTALLATION
+-----------------------------
+Python 3.8+ est requis.
+
+Dépendances optionnelles :
+- `PySocks` (nécessaire uniquement si vous activez l'option Tor SOCKS5) :
+  Installation via le terminal :
+  `pip install PySocks`
+
+- `PyInstaller` (nécessaire uniquement pour convertir l'application en fichier .exe Windows) :
+  Installation via le terminal :
+  `pip install pyinstaller`
+
+4. FORMAT DU FICHIER DE COMPTES (.txt)
+---------------------------------------
+Vous pouvez fournir un fichier texte avec un compte par ligne. Les séparateurs pris en charge sont le deux-points, la virgule, le point-virgule, la barre verticale ou la tabulation.
+
+Exemple :
+compte1@gmail.com:mot_de_passe_1
+compte2@outlook.com;mot_de_passe_2
+compte3@orange.fr|mot_de_passe_3
+
+Note sur les mots de passe d'application :
+Pour les services modernes comme Gmail ou Outlook/Hotmail munis de la double authentification (2FA), vous devez générer un "Mot de passe d'application" dans les paramètres de sécurité du compte e-mail.
+
+5. GENERATION DE L'EXECUTABLE (.exe) POUR WINDOWS
+-------------------------------------------------
+Pour créer un exécutable autonome sans dépendance Python pour vos utilisateurs Windows :
+
+1. Ouvrez l'invite de commandes (cmd) dans le dossier du projet.
+2. Exécutez la commande :
+   `pyinstaller --noconsole --onefile script_gui.py`
+3. Le fichier `script_gui.exe` sera disponible dans le dossier `dist`.

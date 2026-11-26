@@ -1,0 +1,59 @@
+COMPLETE PROJECT DOCUMENTATION AND EXPLANATIONS
+===============================================
+
+1. PROJECT OVERVIEW
+-------------------
+This project is a complete automated Python 3 solution for downloading email attachments from a list of email accounts.
+
+Key features:
+- Support for both standard protocols: IMAP and POP3 (over secure SSL).
+- Automatic host server detection based on the email domain extension (e.g., @gmail.com -> imap.gmail.com).
+- Multi-threading support to process multiple accounts simultaneously and reduce execution time.
+- Optional Tor network integration (via SOCKS5 proxy 127.0.0.1:9050) using the `PySocks` package.
+- Flexible handling of input formats (.txt) with any delimiter: `:`, `,`, `;`, `|`, or `tab`.
+- Smart attachment filtering by file extension (.pdf, .zip, .docx, etc.).
+- Dry-Run (simulation) mode allowing you to test and count files without saving them to disk.
+- File overwrite prevention when duplicates are encountered.
+- Log report generation at the end of execution.
+
+2. ZIP ARCHIVE CONTENTS
+----------------------
+- `script_gui.py`: Full graphical user interface (GUI) application built with Tkinter (Windows/Mac/Linux).
+- `script_console.py`: Command-line interface (CLI) script version.
+- `explications_projet.txt`: This explanatory file.
+- `python_to_exe_guide.pdf`: Complete PDF guide on compiling the script into a Windows `.exe` file using PyInstaller.
+
+3. PREREQUISITES AND INSTALLATION
+---------------------------------
+Python 3.8+ is required.
+
+Optional dependencies:
+- `PySocks` (only required if you enable the Tor SOCKS5 option):
+  Install via terminal:
+  `pip install PySocks`
+
+- `PyInstaller` (only required to convert the application into a Windows `.exe` file):
+  Install via terminal:
+  `pip install pyinstaller`
+
+4. ACCOUNT FILE FORMAT (.txt)
+-----------------------------
+You can provide a text file with one account per line. Supported delimiters are colon, comma, semicolon, vertical bar (pipe), or tab.
+
+Example:
+account1@gmail.com:password_1
+account2@outlook.com;password_2
+account3@orange.fr|password_3
+
+Note on App Passwords:
+For modern services such as Gmail or Outlook/Hotmail with two-factor authentication (2FA) enabled, you must generate an "App Password" in your email account's security settings.
+
+5. BUILDING THE WINDOWS EXECUTABLE (.exe)
+-----------------------------------------
+To create a standalone executable with no Python dependency for your Windows users:
+
+1. Open Command Prompt (`cmd`) in the project folder.
+2. Run the command:
+   `pyinstaller --noconsole --onefile script_gui.py`
+3. The `script_gui.exe` file will be available in the `dist` folder.
+```[cite: 2]
